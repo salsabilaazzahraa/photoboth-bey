@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 80" width="50" height="80">
+  <!-- Balloon body -->
+  <ellipse cx="25" cy="30" rx="20" ry="26" fill="#1e88e5"/>
+  <ellipse cx="25" cy="30" rx="20" ry="26" fill="none" stroke="#0d47a1" stroke-width="1.5"/>
+  <!-- Shine -->
+  <ellipse cx="17" cy="18" rx="6" ry="9" fill="white" opacity="0.25" transform="rotate(-20 17 18)"/>
+  <!-- Knot -->
+  <path d="M22 55 Q25 60 28 55" stroke="#0d47a1" stroke-width="2" fill="none"/>
+  <!-- String -->
+  <path d="M25 58 Q28 65 24 72 Q20 78 25 80" stroke="#1565c0" stroke-width="1.5" fill="none"/>
+</svg>

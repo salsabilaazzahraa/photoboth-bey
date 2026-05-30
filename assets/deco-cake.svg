@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70" width="70" height="70">
+  <!-- Candle -->
+  <rect x="31" y="6" width="8" height="18" rx="3" fill="#ffd54f" stroke="#f9a825" stroke-width="1"/>
+  <!-- Flame -->
+  <ellipse cx="35" cy="5" rx="4" ry="6" fill="#ff7043"/>
+  <ellipse cx="35" cy="5" rx="2" ry="4" fill="#ffd54f"/>
+  <!-- Cake top layer -->
+  <rect x="10" y="24" width="50" height="18" rx="6" fill="#f8bbd0" stroke="#f48fb1" stroke-width="1.5"/>
+  <!-- Frosting drips -->
+  <path d="M10 30 Q14 36 18 30 Q22 36 26 30 Q30 36 34 30 Q38 36 42 30 Q46 36 50 30 Q54 36 58 30 Q60 30 60 30" fill="white" opacity="0.6"/>
+  <!-- Cake bottom layer -->
+  <rect x="6" y="40" width="58" height="22" rx="6" fill="#bbdefb" stroke="#90caf9" stroke-width="1.5"/>
+  <!-- Dots on bottom -->
+  <circle cx="20" cy="51" r="3" fill="#1565c0" opacity="0.6"/>
+  <circle cx="35" cy="51" r="3" fill="#1565c0" opacity="0.6"/>
+  <circle cx="50" cy="51" r="3" fill="#1565c0" opacity="0.6"/>
+  <!-- Bottom frosting -->
+  <path d="M6 44 Q10 50 14 44 Q18 50 22 44 Q26 50 30 44 Q34 50 38 44 Q42 50 46 44 Q50 50 54 44 Q58 50 62 44 Q64 44 64 44" fill="white" opacity="0.5"/>
+  <!-- Stars decoration -->
+  <text x="34" y="36" text-anchor="middle" font-size="10" fill="#e91e63">★</text>
+</svg>

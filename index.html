@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>this is ur day ✦ photobooth</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@700;800&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="bgCanvas" class="bg-canvas"></canvas>
+<div class="noise-overlay"></div>
+
+<!-- ════ PAGE 1 · WELCOME ════ -->
+<section class="page active" id="pageWelcome">
+  <div class="welcome-wrap">
+    <div class="decal d1">✦</div>
+    <div class="decal d2">◆</div>
+    <div class="decal d3">○</div>
+    <div class="decal d4">✦</div>
+    <div class="decal d5">▲</div>
+    <div class="decal d6">◇</div>
+
+    <div class="welcome-card">
+      <div class="wc-topbar">
+        <span class="tag-pill">today · <span id="todayDateTag"></span></span>
+        <span class="tag-pill tag-pill-alt">for bey ✦</span>
+      </div>
+
+      <div class="wc-hero">
+        <p class="wc-eyebrow">— Sanah Helwah Sayangku —</p>
+        <h1 class="wc-title">
+          <span class="t1">this is</span>
+          <span class="t2">ur day.</span>
+        </h1>
+        <p class="wc-cursive">bey, hari ini sepenuhnya milikmu 🌸</p>
+      </div>
+
+      <div class="wc-poem-wrap">
+        <p class="wc-poem-line">❝ di antara jutaan hari yang pernah lahir,</p>
+        <p class="wc-poem-line">&emsp;hari ini diciptakan khusus untukmu.</p>
+        <p class="wc-poem-line">&emsp;semesta tahu namamu ❞</p>
+      </div>
+
+      <div class="wc-message">
+        <p>
+          Bey, kamu tahu tidak, ada hal yang sangat jarang terjadi di dunia ini. Dan itu adalah <strong>hadirnya kamu</strong>. Bukan versi yang sudah sempurna, bukan versi yang sudah jadi, tapi kamu yang sekarang dengan semua luka yang perlahan sembuh, dengan semua tawa yang lepas tanpa alasan, dengan semua momen kecil yang terasa besar saat dijalani bersama orang-orang yang tepat.
+        </p>
+        <p>
+          Hari ini bukan sekadar angka yang bertambah. Hari ini adalah tanda bahwa kamu sudah melewati begitu banyak hal dan kamu masih ada di sini, masih berdiri, masih bersinar. <em>Itu bukan hal kecil Bey its a very super duper amazing!</em>
+        </p>
+        <p>
+          Di hari yang paling istimewa ini, kamu berhak untuk merasa <strong>dipeluk penuh</strong> oleh momen, oleh orang-orang di sekelilingmu, oleh kenangan yang akan kamu bawa lama setelah hari ini berlalu. Photobooth ini hadir sebagai caramu mengabadikan keajaiban sederhana itu tawa yang nyata, pelukan yang hangat, ekspresi yang jujur.
+        </p>
+        <p>
+          Karena suatu hari nanti, saat kamu membuka foto ini di tahun-tahun mendatang, yang kamu rasakan bukan sekadar gambar. Kamu akan merasakan <strong>betapa hidupmu terasa baik di hari ini</strong> penuh warna, penuh rasa, penuh cinta yang datang dari orang-orang yang menyayangimu apa adanya. Dan itu, lebih dari cukup. 💙
+        </p>
+      </div>
+
+      <div class="wc-divider">
+        <span class="wd-line"></span>
+        <span class="wd-icon">✦</span>
+        <span class="wd-line"></span>
+      </div>
+
+      <div class="wc-quote-card">
+        <p id="welcomeQuote" class="wq-text"></p>
+      </div>
+
+      <button class="btn-main" onclick="go('pageLayout')">
+        <span>open photobooth</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <p class="wc-hint">tap to begin · no filter needed today 📷</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PAGE 2 · LAYOUT ════ -->
+<section class="page" id="pageLayout">
+  <div class="container py-5">
+    <div class="pg-header">
+      <span class="step-chip">step 01 / 04</span>
+      <h2 class="pg-title">pick ur layout</h2>
+      <p class="pg-sub">pilih berapa foto yang mau kamu ambil</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-sm-4">
+        <div class="lay-card" data-n="2" onclick="pickLayout(2)">
+          <div class="lay-preview">
+            <div class="lay-ph"></div><div class="lay-ph"></div>
+          </div>
+          <p class="lay-num">× 2</p><p class="lay-desc">duo aesthetic</p>
+          <div class="lay-check">✓</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="lay-card selected" data-n="3" onclick="pickLayout(3)">
+          <div class="lay-preview">
+            <div class="lay-ph"></div><div class="lay-ph"></div><div class="lay-ph"></div>
+          </div>
+          <p class="lay-num">× 3</p><p class="lay-desc">classic strip ⭐</p>
+          <span class="lay-pop">fav!</span>
+          <div class="lay-check">✓</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="lay-card" data-n="4" onclick="pickLayout(4)">
+          <div class="lay-preview">
+            <div class="lay-ph"></div><div class="lay-ph"></div>
+            <div class="lay-ph"></div><div class="lay-ph"></div>
+          </div>
+          <p class="lay-num">× 4</p><p class="lay-desc">full squad</p>
+          <div class="lay-check">✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="pg-nav">
+      <button class="btn-ghost" onclick="go('pageWelcome')">← back</button>
+      <button class="btn-main sm" onclick="go('pageCamera')">next → camera</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PAGE 3 · CAMERA ════ -->
+<section class="page" id="pageCamera">
+  <div class="container py-4">
+    <div class="pg-header">
+      <span class="step-chip">step 02 / 04</span>
+      <h2 class="pg-title">take ur shot 📷</h2>
+      <p class="pg-sub" id="camSub">be yourself that's the vibe</p>
+    </div>
+    <div class="row g-4 justify-content-center align-items-start">
+      <div class="col-12 col-lg-5">
+        <div class="cam-panel">
+          <div id="permScreen" class="perm-wrap">
+            <div class="perm-circle"><span>🎥</span><div class="perm-ring"></div></div>
+            <h4>allow camera access</h4>
+            <p>foto kamu aman, nggak tersebar kemana-mana bey 🔒</p>
+            <button class="btn-main sm" onclick="startCam()">turn on camera</button>
+          </div>
+          <div id="videoBox" style="display:none">
+            <div class="cam-topbar">
+              <span class="cam-label" id="camLabel">📷 kamera depan</span>
+              <button class="btn-flip" id="flipBtn" onclick="flipCam()" title="Ganti Kamera">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/>
+                  <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                </svg>
+                <span>flip</span>
+              </button>
+            </div>
+            <div class="vid-frame">
+              <div class="vf-c tl"></div><div class="vf-c tr"></div>
+              <div class="vf-c bl"></div><div class="vf-c br"></div>
+              <video id="vid" autoplay playsinline muted></video>
+              <div class="vid-scan"></div>
+              <div class="cdown" id="cdownEl"></div>
+              <div class="flash" id="flashEl"></div>
+            </div>
+            <!-- Timer Bar -->
+            <div class="timer-bar mt-2">
+              <span class="timer-lbl">⏱ Timer:</span>
+              <button class="t-pill active" id="tpill0" onclick="setTimerSecs(0,this)">Langsung</button>
+              <button class="t-pill" id="tpill3" onclick="setTimerSecs(3,this)">3s</button>
+              <button class="t-pill" id="tpill5" onclick="setTimerSecs(5,this)">5s</button>
+              <button class="t-pill" id="tpill10" onclick="setTimerSecs(10,this)">10s</button>
+            </div>
+            <div class="slot-dots mt-3" id="slotDots"></div>
+            <p class="slot-status" id="slotStatus">ready!</p>
+            <div class="cam-btns mt-3">
+              <button class="btn-shoot" id="shootBtn" onclick="shoot()">📸 shoot!</button>
+              <button class="btn-ghost sm" onclick="resetShots()">↺ redo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Strip Sidebar: foto langsung muncul real-time -->
+      <div class="col-12 col-lg-4">
+        <div class="thumb-panel">
+          <div class="strip-header-row">
+            <p class="panel-label mb-0">📸 captured shots</p>
+            <span class="strip-badge" id="stripBadge">0/3</span>
+          </div>
+          <div class="thumb-grid" id="thumbGrid"></div>
+          <div class="strip-hint mt-2" id="stripHint">Ambil foto untuk mengisi strip! 📸</div>
+          <div class="vibe-quote mt-3">
+            <p id="vibeQ">"pose dengan jiwa, bukan hanya wajah 🖤"</p>
+          </div>
+          <button class="btn-main sm w-100 mt-3" id="btnGoEdit" style="display:none" onclick="go('pageEdit')">✨ Edit Frame →</button>
+        </div>
+      </div>
+    </div>
+    <div class="pg-nav">
+      <button class="btn-ghost" onclick="go('pageLayout')">← change layout</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PAGE 4 · EDIT ════ -->
+<section class="page" id="pageEdit">
+  <div class="container-fluid py-4" style="max-width:1440px">
+    <div class="pg-header">
+      <span class="step-chip">step 03 / 04</span>
+      <h2 class="pg-title">customize ur strip ✦</h2>
+      <p class="pg-sub">frame · background · caption · sticker</p>
+    </div>
+    <div class="row g-4">
+      <!-- Preview -->
+      <div class="col-12 col-lg-4">
+        <div class="preview-panel">
+          <p class="panel-label text-center">live preview</p>
+          <div class="preview-box">
+            <canvas id="prevCanvas" class="prev-canvas"></canvas>
+            <div class="prev-loading" id="prevLoading">
+              <div class="spin"></div><p>rendering...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Controls -->
+      <div class="col-12 col-lg-8">
+
+        <!-- Frame Shape -->
+        <div class="ctrl-card mb-3">
+          <p class="ctrl-lbl">frame shape · ukuran foto</p>
+          <div class="shape-grid" id="shapeGrid"></div>
+        </div>
+
+        <!-- BG Pattern -->
+        <div class="ctrl-card mb-3">
+          <p class="ctrl-lbl">background pattern · warna</p>
+          <div class="bg-pattern-grid" id="bgPatternGrid"></div>
+        </div>
+
+        <!-- Frame Theme -->
+        <div class="ctrl-card mb-3">
+          <p class="ctrl-lbl">frame theme · color</p>
+          <div class="frame-grid" id="frameThemeGrid"></div>
+        </div>
+
+        <!-- Caption -->
+        <div class="ctrl-card mb-3">
+          <p class="ctrl-lbl">caption · 2 kata · gaya besar</p>
+          <div class="cap-tabs">
+            <button class="ctab active" onclick="capTab('vibe',this)">💙 vibe</button>
+            <button class="ctab" onclick="capTab('cute',this)">🌸 cute</button>
+            <button class="ctab" onclick="capTab('bold',this)">⚡ bold</button>
+            <button class="ctab" onclick="capTab('all',this)">✦ all</button>
+          </div>
+          <div class="cap-pills" id="capPills"></div>
+          <input id="customCap" class="custom-inp mt-2" type="text" placeholder="ketik caption 2 kata sendiri..." oninput="onCustomCap()"/>
+        </div>
+
+        <!-- Stickers -->
+        <div class="ctrl-card mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <p class="ctrl-lbl mb-0">sticker decals · aesthetic</p>
+            <button class="btn-danger-sm" onclick="clearStickers()">clear all</button>
+          </div>
+          <p class="stk-hint">tap sticker → auto-place di pojok frame</p>
+          <div id="stickerWrap"></div>
+        </div>
+
+        <!-- Deco Toggles -->
+        <div class="ctrl-card mb-3">
+          <p class="ctrl-lbl">frame ornaments</p>
+          <div class="toggle-row">
+            <label class="tog"><input type="checkbox" id="togStars" checked onchange="schedRender()"><span>sparkles</span></label>
+            <label class="tog"><input type="checkbox" id="togDots" checked onchange="schedRender()"><span>dot border</span></label>
+            <label class="tog"><input type="checkbox" id="togCorner" checked onchange="schedRender()"><span>corner deco</span></label>
+            <label class="tog"><input type="checkbox" id="togSide" checked onchange="schedRender()"><span>side deco</span></label>
+          </div>
+        </div>
+
+        <div class="pg-nav justify-content-start">
+          <button class="btn-ghost" onclick="go('pageCamera')">← reshoot</button>
+          <button class="btn-main sm" onclick="toResult()">done → preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PAGE 5 · RESULT ════ -->
+<section class="page" id="pageResult">
+  <div class="container py-5">
+    <div class="pg-header">
+      <span class="step-chip">done ✓</span>
+      <h2 class="pg-title">ur strip is ready 🎞️</h2>
+      <p class="pg-sub">save it, share it, keep it forever</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-sm-7 col-md-5 col-lg-4">
+        <div class="result-wrap">
+          <img id="resultImg" class="result-img" alt="photo strip"/>
+        </div>
+      </div>
+      <div class="col-12 col-md-7 col-lg-5 d-flex flex-column justify-content-center gap-3">
+        <div class="result-msg">
+          <p class="result-confetti">🎊 🎉 🌟 🎉 🎊</p>
+          <h4>"<span id="resultCap"></span>"</h4>
+          <p>ini bukan cuma foto bey ini kenangan nyata yang suatu hari bakal bikin kamu senyum sendiri. jaga baik-baik ya sayang. 💙</p>
+        </div>
+        <div id="resultLoadingMsg" style="display:none;text-align:center;font-family:'Nunito',sans-serif;font-weight:700;color:#4facde;padding:8px 0;">
+          ⏳ sedang merender foto strip...
+        </div>
+        <div class="result-actions">
+          <button class="btn-dl" onclick="dl()">download photo strip</button>
+          <button class="btn-dl" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)" onclick="sharePhoto()">share photo</button>
+          <button class="btn-ghost" onclick="go('pageEdit')">edit again</button>
+          <button class="btn-ghost" onclick="resetAll()">new session</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- Canvas render strip — di luar semua .page agar selalu di DOM -->
+<canvas id="stripCanvas" style="position:fixed;left:-9999px;top:-9999px;visibility:hidden;"></canvas>
+
+<!-- Toast -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/kidphotos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
